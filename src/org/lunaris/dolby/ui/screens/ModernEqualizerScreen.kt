@@ -89,7 +89,7 @@ fun ModernEqualizerScreen(
                     }
                     Box {
                         IconButton(onClick = { showActions = true }) {
-                            Icon(Icons.Default.MoreVert, stringResource(R.string.dolby_more_options))
+                            Icon(Icons.Default.MoreVert, stringResource(R.string.generic_more_options))
                         }
                         DropdownMenu(expanded = showActions, onDismissRequest = { showActions = false }) {
                             DropdownMenuItem(
@@ -1544,7 +1544,7 @@ private fun AutoEqSelectionDialog(
                                     Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.dolby_autoeq_clear))
                                 }
                             } else {
-                                Icon(Icons.Default.Search, contentDescription = stringResource(R.string.dolby_autoeq_search))
+                                Icon(Icons.Default.Search, contentDescription = stringResource(R.string.generic_search))
                             }
                         },
                         singleLine = true,

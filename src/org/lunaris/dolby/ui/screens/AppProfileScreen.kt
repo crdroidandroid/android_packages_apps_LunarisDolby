@@ -246,7 +246,7 @@ fun AppProfileScreen(
                             onClick = { viewModel.loadApps() },
                             shape = MaterialTheme.shapes.large
                         ) {
-                            Text(stringResource(R.string.dolby_app_profiles_retry))
+                            Text(stringResource(R.string.generic_retry))
                         }
                     }
                 }

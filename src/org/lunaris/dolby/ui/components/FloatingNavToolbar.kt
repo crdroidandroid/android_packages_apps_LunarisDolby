@@ -70,7 +70,7 @@ fun FloatingNavToolbar(
                     },
                     label = stringResource(when (route) {
                         "equalizer" -> R.string.dolby_equalizer
-                        "advanced" -> R.string.dolby_advanced
+                        "advanced" -> R.string.generic_advanced
                         else -> R.string.dolby_home
                     }),
                     selected = selectedIndex == index,
