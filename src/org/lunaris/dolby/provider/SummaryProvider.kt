@@ -56,13 +56,15 @@ class SummaryProvider : ContentProvider() {
 
     private fun getDolbySummary(): String {
         val context = context ?: return ""
-        val repository = DolbyRepository(context)
-        
-        if (!repository.getDolbyEnabled()) {
+        // Each repository holds an AudioEffect on session 0: close it again.
+        val (enabled, profile) = DolbyRepository(context).use {
+            it.getDolbyEnabled() to it.getCurrentProfile()
+        }
+
+        if (!enabled) {
             return context.getString(R.string.generic_off)
         }
-        
-        val profile = repository.getCurrentProfile()
+
         val profiles = context.resources.getStringArray(R.array.dolby_profile_entries)
         val profileValues = context.resources.getStringArray(R.array.dolby_profile_values)
         
