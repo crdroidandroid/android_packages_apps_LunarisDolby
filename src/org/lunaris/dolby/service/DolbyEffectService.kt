@@ -53,6 +53,18 @@ class DolbyEffectService : Service() {
         }
     }
 
+    // Every profile change and Dolby switch, from any screen, tile or app rule, ends up in these prefs.
+    private val gameModeListener =
+        SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key == DolbyConstants.PREF_ENABLE || key == DolbyConstants.PREF_PROFILE) {
+                sendGameMode()
+            }
+        }
+
+    private val audioServerCallback = object : AudioManager.AudioServerStateCallback() {
+        override fun onAudioServerUp() = sendGameMode()
+    }
+
     private val playbackCallback = object : AudioManager.AudioPlaybackCallback() {
         override fun onPlaybackConfigChanged(configs: MutableList<AudioPlaybackConfiguration>?) {
             val isActive = configs?.any { it.isActive } == true
@@ -82,7 +94,23 @@ class DolbyEffectService : Service() {
 
         audioManager.registerAudioDeviceCallback(audioDeviceCallback, handler)
         audioManager.registerAudioPlaybackCallback(playbackCallback, handler)
+        dolbyPrefs.registerOnSharedPreferenceChangeListener(gameModeListener)
+        audioManager.setAudioServerStateCallback(mainExecutor, audioServerCallback)
+        sendGameMode()
         Log.d(TAG, "Dolby effect service created")
+    }
+
+    /** Lets the audio HAL run low latency game audio through Dolby; auto = only while a game runs. */
+    private fun sendGameMode() {
+        val profile = dolbyPrefs.getString(DolbyConstants.PREF_PROFILE, null)?.toIntOrNull()
+            ?: DolbyConstants.PROFILE_DYNAMIC
+        val mode = when {
+            !dolbyPrefs.getBoolean(DolbyConstants.PREF_ENABLE, false) -> "off"
+            profile == DolbyConstants.PROFILE_GAME -> "on"
+            profile == DolbyConstants.PROFILE_DYNAMIC -> "auto"
+            else -> "off"
+        }
+        audioManager.setParameters("dolby_game_mode=$mode")
     }
 
     private fun handleDeviceChange() {
@@ -166,6 +194,8 @@ class DolbyEffectService : Service() {
         }
         audioManager.unregisterAudioDeviceCallback(audioDeviceCallback)
         audioManager.unregisterAudioPlaybackCallback(playbackCallback)
+        audioManager.clearAudioServerStateCallback()
+        dolbyPrefs.unregisterOnSharedPreferenceChangeListener(gameModeListener)
         handler.removeCallbacksAndMessages(null)
         repository.close()
         Log.d(TAG, "Dolby effect service destroyed")

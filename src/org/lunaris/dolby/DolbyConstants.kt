@@ -32,6 +32,9 @@ object DolbyConstants {
     const val PREF_BAND_MODE = "dolby_band_mode"
     const val PREF_DEVICE_STATE_MEMORY = "device_state_memory_enabled"
     
+    const val PROFILE_DYNAMIC = 0
+    const val PROFILE_GAME = 8
+
     const val PREF_FILE_PRESETS = "presets"
 
     enum class DsParam(val id: Int, val length: Int = 1) {
