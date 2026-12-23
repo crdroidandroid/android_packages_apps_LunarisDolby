@@ -124,7 +124,7 @@ fun CreditsDialog(
 ) {
     val context = LocalContext.current
 
-    val repoUrl = "https://github.com/Pong-Development/hardware_dolby"
+    val repoUrl = "https://github.com/crdroidandroid/android_packages_apps_LunarisDolby"
 
     val mainContributors = remember {
         listOf(
@@ -322,7 +322,7 @@ fun CreditsDialog(
                                         color = MaterialTheme.colorScheme.onPrimaryContainer
                                     )
                                     Text(
-                                        text = "hardware_dolby",
+                                        text = "android_packages_apps_LunarisDolby",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
                                     )
